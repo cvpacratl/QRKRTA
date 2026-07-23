@@ -1,0 +1,10 @@
+{
+  "name": "QRKRTA",
+  "description": "Smart QR-Based Student Tracking & Attendance System",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

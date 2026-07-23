@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student entity containing identification and academic info.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Student ID" },
+        "name": { "type": "string", "description": "Student Full Name" },
+        "class": { "type": "string", "description": "Class/Grade" },
+        "section": { "type": "string", "description": "Section name" },
+        "rollNumber": { "type": "string", "description": "Roll number" },
+        "guardianName": { "type": "string", "description": "Guardian Name" },
+        "guardianPhone": { "type": "string", "description": "Guardian Contact Phone" },
+        "photoUrl": { "type": "string", "description": "Avatar photo URL" },
+        "gender": { "type": "string", "enum": ["male", "female", "other"] },
+        "bloodGroup": { "type": "string" },
+        "address": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "inactive", "suspended"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "class", "section", "rollNumber", "guardianName", "guardianPhone", "status"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily attendance mark per student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "class": { "type": "string" },
+        "section": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "date": { "type": "string" },
+        "scanTime": { "type": "string" },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] },
+        "method": { "type": "string", "enum": ["qr", "manual"] },
+        "lateReason": { "type": "string" },
+        "recordedBy": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "studentId", "date", "status", "method"]
+    },
+    "BagCheckRecord": {
+      "title": "BagCheckRecord",
+      "description": "Security bag inspection record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "class": { "type": "string" },
+        "section": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["checked", "flagged_unsafe", "pending"] },
+        "unsafeItems": { "type": "string" },
+        "notes": { "type": "string" },
+        "staffName": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "studentId", "status", "staffName", "date"]
+    },
+    "LunchRecord": {
+      "title": "LunchRecord",
+      "description": "Meal distribution verification log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "class": { "type": "string" },
+        "section": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["delivered", "pending"] },
+        "deliveredBy": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "date": { "type": "string" },
+        "mealType": { "type": "string" }
+      },
+      "required": ["id", "studentId", "status", "date"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "App user system account with RBAC role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "teacher", "staff"] },
+        "department": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "System broadcast notification or alert.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["announcement", "alert", "system", "attendance", "security"] },
+        "targetRole": { "type": "string" },
+        "read": { "type": "boolean" },
+        "date": { "type": "string" },
+        "authorName": { "type": "string" }
+      },
+      "required": ["id", "title", "message", "type", "date"]
+    },
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Global school configuration settings.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string" },
+        "schoolCode": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "activeTerm": { "type": "string" },
+        "principalName": { "type": "string" },
+        "enableDuplicateScanLockoutMinutes": { "type": "number" },
+        "qrPrefix": { "type": "string" },
+        "themeColor": { "type": "string" }
+      },
+      "required": ["schoolName", "schoolCode", "academicYear"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of enrolled students."
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "AttendanceRecord",
+      "description": "Collection of daily student attendance logs."
+    },
+    "/bags/{bagId}": {
+      "schema": "BagCheckRecord",
+      "description": "Collection of student bag safety check logs."
+    },
+    "/lunch/{lunchId}": {
+      "schema": "LunchRecord",
+      "description": "Collection of meal distribution logs."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Collection of system user accounts and roles."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "NotificationItem",
+      "description": "System notifications and broadcast alerts."
+    },
+    "/settings/config": {
+      "schema": "SchoolSettings",
+      "description": "Global app configuration settings."
+    }
+  }
+}
